@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AACN Essentials Mapping Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            font-size: 0.95em;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .tools {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            border: 3px solid transparent;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+        
+        .tool-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #1e3c72;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tool-card .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+        
+        .tool-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer .version {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 15px;
+        }
+        
+        .features {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .features h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 30px 25px;
+            }
+            
+            .tool-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AACN Essentials Mapping Tools</h1>
+            <p>Interactive Curriculum Competency Selectors</p>
+            <p class="subtitle">Based on AACN Essentials 2021 • 10 Domains & Sub-Competencies</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p>Select the appropriate tool for your educational level. Each tool contains the official AACN Essentials competencies and sub-competencies with complete descriptions, formatted for easy integration into syllabi and curriculum maps.</p>
+            </div>
+            
+            <div class="tools">
+                <a href="aacn-selector-with-descriptions.html" class="tool-card">
+                    <h2><span class="icon">📘</span> Entry-Level Professional Nursing Education</h2>
+                    <p>For prelicensure baccalaureate programs and degree completion pathways for nurses prepared at the associate or diploma level.</p>
+                </a>
+                
+                <a href="aacn-advanced-level.html" class="tool-card">
+                    <h2><span class="icon">📗</span> Advanced-Level Nursing Education</h2>
+                    <p>For programs preparing nurses for advanced nursing practice specialties or advanced practice nursing roles, including post-master's certificate programs.</p>
+                </a>
+            </div>
+            
+            <div class="features">
+                <h3>Features</h3>
+                <ul>
+                    <li>Expandable domains with all competencies and sub-competencies</li>
+                    <li>Complete official descriptions for each sub-competency</li>
+                    <li>One-click selection of entire domains or individual competencies</li>
+                    <li>Automatic formatting (Times New Roman 10pt, proper spacing)</li>
+                    <li>Copy to clipboard or download as text file</li>
+                    <li>Ready to paste directly into syllabi, curriculum maps, or accreditation documents</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Developed by:</strong> Claire McGowan, JD, MS, APRN</p>
+            <p>Massachusetts College of Pharmacy and Health Sciences (MCPHS)</p>
+            <p class="version">Version 2.0 • Updated January 2026 • Based on AACN Essentials 2021</p>
+            
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #dee2e6; font-size: 0.85em; color: #777; line-height: 1.6;">
+                <p><strong>Copyright Notice:</strong></p>
+                <p>The competency content displayed in these tools is based on <em>The Essentials: Core Competencies for Professional Nursing Education</em>, © 2021 American Association of Colleges of Nursing (AACN). All rights reserved. The AACN Essentials document is used in accordance with AACN guidelines for member institutions and their faculty to implement its contents for educational purposes.</p>
+                <p style="margin-top: 10px;">These interactive tools were developed independently to facilitate curriculum mapping and are not endorsed by or affiliated with AACN.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

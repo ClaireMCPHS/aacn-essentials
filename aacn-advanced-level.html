@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AACN Essentials - Advanced Level</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #eff6ff, #e0e7ff);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #312e81;
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle { color: #6b7280; margin-bottom: 1rem; }
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #e0e7ff;
+            color: #312e81;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-clear { background: #ef4444; color: white; }
+        .btn-clear:hover { background: #dc2626; }
+        .btn-output { background: #4f46e5; color: white; }
+        .btn-output:hover { background: #4338ca; }
+        .btn-copy { background: #059669; color: white; }
+        .btn-copy:hover { background: #047857; }
+        .btn-download { background: #2563eb; color: white; }
+        .btn-download:hover { background: #1d4ed8; }
+        .output-box {
+            background: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .output-header h2 {
+            font-size: 1.25rem;
+            color: #1f2937;
+        }
+        .output-buttons { display: flex; gap: 0.5rem; }
+        pre {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10pt;
+            color: #000000;
+            white-space: pre-wrap;
+            max-height: 24rem;
+            overflow-y: auto;
+            line-height: 1;
+            margin: 0;
+        }
+        .domain-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .domain-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .domain-header:hover { background: #f9fafb; }
+        .domain-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+        .domain-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #312e81;
+            margin-bottom: 0.5rem;
+        }
+        .domain-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+            line-height: 1.6;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+        .domain-content { padding: 0 1.5rem 1rem 1.5rem; }
+        .competency {
+            border-left: 2px solid #e0e7ff;
+            padding-left: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .competency-header {
+            padding: 0.5rem 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+        .competency-header:hover { color: #4f46e5; }
+        .competency-title {
+            font-weight: 500;
+            color: #1f2937;
+        }
+        .sub-competencies {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .sub-comp-item {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sub-comp-item:hover { background: #eff6ff; }
+        input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.25rem;
+            cursor: pointer;
+            accent-color: #4f46e5;
+            flex-shrink: 0;
+        }
+        .sub-comp-text {
+            font-size: 0.875rem;
+            color: #374151;
+            line-height: 1.5;
+        }
+        .chevron {
+            display: inline-block;
+            width: 1.25rem;
+            height: 1.25rem;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        .chevron.down { transform: rotate(90deg); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AACN The Essentials: Core Competencies for Professional Nursing Education</h1>
+            <p class="subtitle">Advanced-Level Nursing Education</p>
+            
+            <div class="toolbar">
+                <div class="badge">Selected: <span id="count">0</span> sub-competencies</div>
+                <button class="btn-clear" onclick="clearAll()">Clear All</button>
+                <button class="btn-output" onclick="toggleOutput()">Show Output</button>
+            </div>
+        </div>
+
+        <div id="output" class="output-box hidden">
+            <div class="output-header">
+                <h2>Selected Competencies</h2>
+                <div class="output-buttons">
+                    <button class="btn-copy" onclick="copyToClipboard()">📋 Copy</button>
+                    <button class="btn-download" onclick="downloadText()">💾 Download</button>
+                </div>
+            </div>
+            <pre id="output-text"></pre>
+        </div>
+
+        <div id="domains"></div>
+    </div>
+
+    <script>
+        const domainDescriptions = {
+            "Domain 1: Knowledge for Nursing Practice": "Integration, translation, and application of established and evolving disciplinary nursing knowledge and ways of knowing, as well as knowledge from other disciplines, including a foundation in liberal arts and natural and social sciences. This distinguishes the practice of professional nursing and forms the basis for clinical judgment and innovation in nursing practice.",
+            "Domain 2: Person Centered Care": "Person-centered care focuses on the individual within multiple complicated contexts, including family and/or important others. Person-centered care is holistic, individualized, just, respectful, compassionate, coordinated, evidence-based, and developmentally appropriate. Person-centered care builds on a scientific body of knowledge that guides nursing practice regardless of specialty or functional area.",
+            "Domain 3: Population Health": "Population health spans the healthcare delivery continuum from public health prevention to disease management of populations and describes collaborative activities with both traditional and non-traditional partnerships from affected communities, public health, industry, academia, health care, local government entities, and others for the improvement of equitable population health outcomes.",
+            "Domain 4: Scholarship for the Nursing Discipline": "The generation, synthesis, translation, application, and dissemination of nursing knowledge to improve health and transform health care.",
+            "Domain 5: Quality & Safety": "Employment of established and emerging principles of safety and improvement science. Quality and safety, as core values of nursing practice, enhance quality and minimize risk of harm to patients and providers through both system effectiveness and individual performance.",
+            "Domain 6: Interprofessional Partnerships": "Intentional collaboration across professions and with care team members, patients, families, communities, and other stakeholders to optimize care, enhance the healthcare experience, and strengthen outcomes.",
+            "Domain 7: Systems-Based Practice": "Responding to and leading within complex systems of health care. Nurses effectively and proactively coordinate resources to provide safe, quality, equitable care to diverse populations.",
+            "Domain 8: Informatics & Healthcare Technologies": "Information and communication technologies and informatics processes are used to provide care, gather data, form information to drive decision making, and support professionals as they expand knowledge and wisdom for practice. Informatics processes and technologies are used to manage and improve the delivery of safe, high-quality, and efficient healthcare services in accordance with best practice and professional and regulatory standards.",
+            "Domain 9: Professionalism": "Formation and cultivation of a sustainable professional nursing identity, accountability, perspective, collaborative disposition, and comportment that reflects nursing's characteristics and values.",
+            "Domain 10: Personal, Professional, & Leadership Development": "Participation in activities and self-reflection that foster personal health, resilience, and well-being; contribute to lifelong learning and support the acquisition of nursing expertise and assertion of leadership."
+        };
+
+        const essentialsData = {
+          "Domain 1: Knowledge for Nursing Practice": {
+            "1.1 Demonstrate an understanding of the discipline of nursing's distinct perspective & where shared perspectives exist with other disciplines": [
+              "1.1e Translate evidence from nursing science as well as other sciences into practice",
+              "1.1f Demonstrate the application of nursing science to practice",
+              "1.1g Integrate an understanding of nursing history in advancing nursing's influence in health care"
+            ],
+            "1.2 Apply theory & research-based knowledge from nursing, the arts, humanities, & other sciences": [
+              "1.2f Synthesize knowledge from nursing & other disciplines to inform education, practice, & research",
+              "1.2g Apply a systematic & defendable approach to nursing practice decisions",
+              "1.2h Employ ethical decision making to assess, intervene, & evaluate nursing care",
+              "1.2i Demonstrate socially responsible leadership",
+              "1.2j Translate theories from nursing & other disciplines to practice"
+            ],
+            "1.3 Demonstrate clinical judgement founded on a broad knowledge base": [
+              "1.3d Integrate foundational & advanced specialty knowledge into clinical reasoning",
+              "1.3e Synthesize current & emerging evidence to influence practice",
+              "1.3f Analyze decision models from nursing & other knowledge domains to improve clinical judgment"
+            ]
+          },
+          "Domain 2: Person Centered Care": {
+            "2.1 Engage with the individual in establishing a caring relationship": [
+              "2.1d Promote caring relationships to effect positive outcomes",
+              "2.1e Foster caring relationships"
+            ],
+            "2.2 Communicate effectively with individuals": [
+              "2.2g Demonstrate advanced communication skills & techniques using a variety of modalities with diverse audiences",
+              "2.2h Design evidence-based, person-centered engagement materials",
+              "2.2i Apply individualized information, such as genetic/genomic, pharmacogenetic, & environmental exposure information in the delivery of personalized health care",
+              "2.2j Facilitate difficult conversations & disclosure of sensitive information"
+            ],
+            "2.3 Integrate assessment skills in practice": [
+              "2.3h Demonstrate that one's practice is informed by a comprehensive assessment appropriate to the functional area of advanced nursing practice"
+            ],
+            "2.4 Diagnose actual or potential health problems & needs": [
+              "2.4f Employ context driven, advanced reasoning to the diagnostic & decision-making process",
+              "2.4g Integrate advanced scientific knowledge to guide decision making"
+            ],
+            "2.5 Develop a plan of care": [
+              "2.5h Lead & collaborate with an interprofessional team to develop a comprehensive plan of care",
+              "2.5i Prioritize risk mitigation strategies to prevent or reduce adverse outcomes",
+              "2.5j Develop evidence-based interventions to improve outcomes & safety",
+              "2.5k Incorporate innovations into practice when evidence is not available"
+            ],
+            "2.6 Demonstrate accountability for care delivery": [
+              "2.6e Model best care practices to the team",
+              "2.6f Monitor aggregate metrics to assure accountability for care outcomes",
+              "2.6g Promote delivery of care that supports practice at the full scope of education",
+              "2.6h Contribute to the development of policies & processes that promote transparency & accountability",
+              "2.6i Apply current & emerging evidence to the development of care guidelines/tools",
+              "2.6j Ensure accountability throughout transitions of care across the health continuum"
+            ],
+            "2.7 Evaluate outcomes of care": [
+              "2.7d Analyze data to identify gaps & inequities in care & monitor trends in outcomes",
+              "2.7e Monitor epidemiological & system-level aggregate data to determine healthcare outcomes & trends",
+              "2.7f Synthesize outcome data to inform evidence-based practice, guidelines, & policies"
+            ],
+            "2.8 Promote self-care management": [
+              "2.8f Develop strategies that promote self-care management",
+              "2.8g Incorporate the use of current & emerging technologies to support self-care management",
+              "2.8h Employ counseling techniques, including motivational interviewing, to advance wellness & self-care management",
+              "2.8i Evaluate adequacy of resources available to support self-care management",
+              "2.8j Foster partnerships with community organizations to support self-care management"
+            ],
+            "2.9 Provide care coordination": [
+              "2.9f Evaluate communication pathways among providers & others across settings, systems, & communities",
+              "2.9g Develop strategies to optimize care coordination & transitions of care",
+              "2.9h Guide the coordination of care across health systems",
+              "2.9i Analyze system-level & public policy influence on care coordination",
+              "2.9j Participate in system-level change to improve care coordination across settings"
+            ]
+          },
+          "Domain 3: Population Health": {
+            "3.1 Manage population health": [
+              "3.1j Assess the efficacy of a system's capability to serve a target sub-population's healthcare needs",
+              "3.1k Analyze primary & secondary population health data for multiple populations against relevant benchmarks",
+              "3.1l Use established or evolving methods to determine population-focused priorities for care",
+              "3.1m Develop a collaborative approach with relevant stakeholders to address population healthcare needs, including evaluation methods",
+              "3.1n Collaborate with appropriate stakeholders to implement a sociocultural & linguistically responsive intervention plan"
+            ],
+            "3.2 Engage in effective partnerships": [
+              "3.2d Ascertain collaborative opportunities for individuals & organizations to improve population health",
+              "3.2e Challenge biases & barriers that impact population health outcomes",
+              "3.2f Evaluate the effectiveness of partnerships for achieving health equity",
+              "3.2g Lead partnerships to improve population health outcomes",
+              "3.2h Assess preparation & readiness of partners to organize during natural & manmade disasters"
+            ],
+            "3.3 Consider the socioeconomic impact of the delivery of health care": [
+              "3.3c Analyze cost-benefits of selected population-based interventions",
+              "3.3d Collaborate with partners to secure & leverage resources necessary for effective, sustainable interventions",
+              "3.3e Advocate for interventions that maximize cost-effective, accessible, & equitable resources for populations",
+              "3.3f Incorporate ethical principles in resource allocation in achieving equitable health"
+            ],
+            "3.4 Advance equitable population health policy": [
+              "3.4f Identify opportunities to influence the policy process",
+              "3.4g Design comprehensive advocacy strategies to support the policy process",
+              "3.4h Engage in strategies to influence policy change",
+              "3.4i Contribute to policy development at the system, local, regional, or national levels",
+              "3.4j Assess the impact of policy changes",
+              "3.4k Evaluate the ability of policy to address disparities & inequities within segments of the population",
+              "3.4l Evaluate the risks to population health associated with globalization"
+            ],
+            "3.5 Demonstrate advocacy strategies": [
+              "3.5f Appraise advocacy priorities for a population",
+              "3.5g Strategize with an interdisciplinary group & others to develop effective advocacy approaches",
+              "3.5h Engage in relationship-building activities with stakeholders at any level of influence, including system, local, state, national, &/or global",
+              "3.5i Demonstrate leadership skills to promote advocacy efforts that include principles of social justice, diversity, equity, & inclusion"
+            ],
+            "3.6 Advance preparedness to protect population health during disasters & public health emergencies": [
+              "3.6f Collaboratively initiate rapid response activities to protect population health",
+              "3.6g Participate in ethical decision making that includes diversity, equity, & inclusion in advanced preparedness to protect populations",
+              "3.6h Collaborate with interdisciplinary teams to lead preparedness & mitigation efforts to protect population health with attention to the most vulnerable populations",
+              "3.6i Coordinate the implementation of evidence-based infection control measures & proper use of personal protective equipment",
+              "3.6j Contribute to system-level planning, decision making, & evaluation for disasters & public health emergencies"
+            ]
+          },
+          "Domain 4: Scholarship for the Nursing Discipline": {
+            "4.1 Advance the scholarship of nursing": [
+              "4.1h Apply & critically evaluate advanced knowledge in a defined area of nursing practice",
+              "4.1i Engage in scholarship to advance health",
+              "4.1j Discern appropriate applications of quality improvement, research, & evaluation methodologies",
+              "4.1k Collaborate to advance one's scholarship",
+              "4.1l Disseminate one's scholarship to diverse audiences using a variety of approaches or modalities",
+              "4.1m Advocate within the interprofessional team & with other stakeholders for the contributions of nursing scholarship"
+            ],
+            "4.2 Integrate best evidence into nursing practice": [
+              "4.2f Use diverse sources of evidence to inform practice",
+              "4.2g Lead the translation of evidence into practice",
+              "4.2h Address opportunities for innovation & changes in practice",
+              "4.2i Collaborate in the development of new/revised policy or regulation in the light of new evidence",
+              "4.2j Articulate inconsistencies between practice policies & best evidence",
+              "4.2k Evaluate outcomes & impact of new practices based on the evidence"
+            ],
+            "4.3 Promote the ethical conduct of scholarly activities": [
+              "4.3e Identify & mitigate potential risks & areas of ethical concern in the conduct of scholarly activities",
+              "4.3f Apply IRB guidelines throughout the scholarship process",
+              "4.3g Ensure the protection of participants in the conduct of scholarship",
+              "4.3h Implement processes that support ethical conduct in practice & scholarship",
+              "4.3i Apply ethical principles to the dissemination of nursing scholarship"
+            ]
+          },
+          "Domain 5: Quality & Safety": {
+            "5.1 Apply quality improvement principles in care delivery": [
+              "5.1i Establish & incorporate data driven benchmarks to monitor system performance",
+              "5.1j Use national safety resources to lead team-based change initiatives",
+              "5.1k Integrate outcome metrics to inform change & policy recommendations",
+              "5.1l Collaborate in analyzing organizational process improvement initiatives",
+              "5.1m Lead the development of a business plan for quality improvement initiatives",
+              "5.1n Advocate for change related to financial policies that impact the relationship between economics & quality care delivery",
+              "5.1o Advance quality improvement practices through dissemination of outcomes"
+            ],
+            "5.2 Contribute to a culture of patient safety": [
+              "5.2g Evaluate the alignment of system data & comparative patient safety benchmarks",
+              "5.2h Lead analysis of actual errors, near misses, & potential situations that would impact safety",
+              "5.2i Design evidence-based interventions to mitigate risk",
+              "5.2j Evaluate emergency preparedness system-level plans to protect safety"
+            ],
+            "5.3 Contribute to a culture of provider & work environment safety": [
+              "5.3e Advocate for structures, policies, & processes that promote a culture of safety & prevent workplace risks & injury",
+              "5.3f Foster a just culture reflecting civility & respect",
+              "5.3g Create a safe & transparent culture for reporting incidents",
+              "5.3h Role model & lead well-being & resiliency for self & team"
+            ]
+          },
+          "Domain 6: Interprofessional Partnerships": {
+            "6.1 Communicate in a manner that facilitates a partnership approach to quality care delivery": [
+              "6.1g Evaluate effectiveness of interprofessional communication tools & techniques to support & improve the efficacy of team-based interactions",
+              "6.1h Facilitate improvements in interprofessional communications of individual information (e.g. EHR)",
+              "6.1i Role model respect for diversity, equity, & inclusion in team-based communications",
+              "6.1j Communicate nursing's unique disciplinary knowledge to strengthen interprofessional partnerships",
+              "6.1k Provide expert consultation for other members of the healthcare team in one's area of practice",
+              "6.1l Demonstrate capacity to resolve interprofessional conflict"
+            ],
+            "6.2 Perform effectively in different team roles, using principles & values of team dynamics": [
+              "6.2g Integrate evidence-based strategies & processes to improve team effectiveness & outcomes",
+              "6.2h Evaluate the impact of team dynamics & performance on desired outcomes",
+              "6.2i Reflect on how one's role & expertise influences team performance",
+              "6.2j Foster positive team dynamics to strengthen desired outcomes"
+            ],
+            "6.3 Use knowledge of nursing & other professions to address healthcare needs": [
+              "6.3d Direct interprofessional activities & initiatives"
+            ],
+            "6.4 Work with other professions to maintain a climate of mutual learning, respect, & shared values": [
+              "6.4e Practice self-assessment to mitigate conscious & implicit biases toward other team members",
+              "6.4f Foster an environment that supports the constructive sharing of multiple perspectives & enhances interprofessional learning",
+              "6.4g Integrate diversity, equity, & inclusion into team practices",
+              "6.4h Manage disagreements, conflicts, & challenging conversations among team members"
+            ]
+          },
+          "Domain 7: Systems-Based Practice": {
+            "7.1 Apply knowledge of systems to work effectively across the continuum of care": [
+              "7.1f Analyze the impact of structural, financial, & policy elements on healthcare systems",
+              "7.1g Evaluate access & equity in the delivery of healthcare",
+              "7.1h Integrate ethical principles to address system-level issues",
+              "7.1i Lead the development of system-level strategies to improve healthcare quality & safety",
+              "7.1j Develop initiatives that reflect attention to patient-centered, cross-continuum care"
+            ],
+            "7.2 Incorporate consideration of cost-effectiveness of care": [
+              "7.2f Assess the impact of legislative & regulatory policy on the delivery of care, healthcare systems, & outcomes of care",
+              "7.2g Analyze the cost-effectiveness of care",
+              "7.2h Advocate for practices that advance healthcare system improvements"
+            ],
+            "7.3 Optimize system effectiveness through application of innovation & evidence-based practice": [
+              "7.3g Evaluate system-level change strategies to improve quality outcomes",
+              "7.3h Design a system-level change using information & management technologies to improve care",
+              "7.3i Lead in the selection & implementation of the most appropriate course of action in complex, unpredictable systems",
+              "7.3j Advocate for change to support system effectiveness & safety",
+              "7.3k Apply quality improvement processes to transition research findings into practice"
+            ]
+          },
+          "Domain 8: Informatics & Healthcare Technologies": {
+            "8.1 Describe the various information & communication technology tools used in the care of patients, communities, & populations": [
+              "8.1f Evaluate the unintended consequences of information & communication technologies on care processes, communications, & information flow across settings",
+              "8.1g Lead the selection & implementation of new information & communication technologies"
+            ],
+            "8.2 Use information & communication technologies & informatics processes to deliver safe nursing care to diverse populations in a variety of settings": [
+              "8.2i Assess the impact of information & communication technologies on the patient experience across the care continuum",
+              "8.2j Evaluate system-level policies & procedures related to the use of information & communication technologies",
+              "8.2k Evaluate system-level workflow processes"
+            ],
+            "8.3 Use information & communication technology to gather data, create information, & generate knowledge": [
+              "8.3g Appraise the patient care technologies for use in practice",
+              "8.3h Lead the design of quality metrics that assess integration of patient care technologies",
+              "8.3i Design data collection, storage, & retrieval strategies that enable use of big data",
+              "8.3j Incorporate ethical principles for the use of data & protection of privacy",
+              "8.3k Evaluate the use of technology to improve healthcare outcomes"
+            ],
+            "8.4 Use information & communication technologies & informatics processes to support decision making for patients, families, populations, & the interprofessional team": [
+              "8.4f Discern inefficiencies & ineffectiveness in the use of information & communication technologies",
+              "8.4g Evaluate the value & integration of the Electronic Health Record (EHR) for multi-professional care planning & coordination of care",
+              "8.4h Devise strategies that optimize the effectiveness & use of technology",
+              "8.4i Design, implement, & evaluate technology strategies to improve quality, safety, & efficiency of care"
+            ],
+            "8.5 Use information & communication technologies in accordance with ethical, legal, professional, & regulatory standards, & workplace policies in the delivery of care": [
+              "8.5g Develop strategies for reducing technology-induced errors",
+              "8.5h Evaluate the legal, ethical, & regulatory policies related to data security & patient privacy",
+              "8.5i Advocate for the policies, processes, & regulations for the appropriate use of technologies, data, & information"
+            ]
+          },
+          "Domain 9: Professionalism": {
+            "9.1 Demonstrate an ethical comportment in one's practice reflective of nursing's mission to society": [
+              "9.1g Apply principles of nursing ethics to all areas of practice",
+              "9.1h Provide leadership to address ethical dilemmas",
+              "9.1i Ensure the application of ethical principles to healthcare organizational policies & procedures"
+            ],
+            "9.2 Employ participatory approach to nursing care": [
+              "9.2h Apply an evidence-based approach to decision making in practice",
+              "9.2i Employ shared decision making in care",
+              "9.2j Engage in collaborative decision making to address socio-cultural, political, & economic factors influencing care of vulnerable populations"
+            ],
+            "9.3 Demonstrate accountability to the individual, society, & the profession": [
+              "9.3h Advocate for practice environments that support nurses & other healthcare professionals in delivery of quality care",
+              "9.3i Monitor the influence of media & technology on nursing practice",
+              "9.3j Advocate for just culture accountability appropriate to healthcare role"
+            ],
+            "9.4 Comply with relevant laws, policies, & regulations": [
+              "9.4f Influence relevant laws, policies, & regulations consistent with nursing's mission to society"
+            ],
+            "9.5 Demonstrate the professional identity of nursing": [
+              "9.5i Analyze the role of professional identity in nursing practice",
+              "9.5j Advocate for practices that advance the profession"
+            ],
+            "9.6 Integrate diversity, equity, & inclusion as core to one's professional identity": [
+              "9.6g Model respect for diversity, equity, & inclusion for all team members",
+              "9.6h Engage with diverse stakeholders at the system level to promote health equity"
+            ]
+          },
+          "Domain 10: Personal, Professional, & Leadership Development": {
+            "10.1 Demonstrate a commitment to personal health & well-being": [
+              "10.1c Model healthy, self-care behaviors for the healthcare team"
+            ],
+            "10.2 Demonstrate a spirit of inquiry that fosters flexibility & professional maturity": [
+              "10.2f Participate in peer review",
+              "10.2g Engage in activities to support ongoing professional development",
+              "10.2h Facilitate socialization to the profession",
+              "10.2i Engage in networking to promote health"
+            ],
+            "10.3 Develop capacity for leadership": [
+              "10.3j Provide leadership to advance the nursing profession",
+              "10.3k Influence intentional change guided by leadership principles & theories",
+              "10.3l Evaluate the outcomes of intentional change",
+              "10.3m Evaluate strategies/methods for peer review",
+              "10.3n Participate in the evaluation of other members of the care team",
+              "10.3o Demonstrate leadership skills in times of uncertainty & crisis",
+              "10.3p Advocate for the promotion of social justice & eradication of structural racism & systematic inequity in nursing & society",
+              "10.3q Advocate for the nursing profession in a manner that is consistent, positive, relevant, accurate, & distinctive"
+            ]
+          }
+        };
+
+        const selected = {};
+
+        function updateCount() {
+            document.getElementById('count').textContent = Object.keys(selected).length;
+        }
+
+        function toggleDomain(domainId) {
+            const content = document.getElementById('domain-' + domainId);
+            const chevron = document.querySelector('#domain-btn-' + domainId + ' .chevron');
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('down');
+        }
+
+        function toggleCompetency(compId) {
+            const content = document.getElementById('comp-' + compId);
+            const chevron = document.querySelector('#comp-btn-' + compId + ' .chevron');
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('down');
+        }
+
+        function clearAll() {
+            Object.keys(selected).forEach(key => delete selected[key]);
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            updateCount();
+            const outputBox = document.getElementById('output');
+            if (!outputBox.classList.contains('hidden')) {
+                updateOutput();
+            }
+        }
+
+        function toggleOutput() {
+            const outputEl = document.getElementById('output');
+            const btn = event.target;
+            outputEl.classList.toggle('hidden');
+            btn.textContent = outputEl.classList.contains('hidden') ? 'Show Output' : 'Hide Output';
+            if (!outputEl.classList.contains('hidden')) {
+                updateOutput();
+            }
+        }
+
+        function generateOutput() {
+            const selectedItems = [];
+            Object.keys(selected).forEach(key => {
+                const parts = key.split('|||');
+                const sub = parts[2];
+                selectedItems.push(sub);
+            });
+
+            if (selectedItems.length === 0) {
+                return "No sub-competencies selected yet.\n\nSelect items from the domains below to see them here.";
+            }
+
+            // Extract the code (e.g., "1.1a") from each sub-competency
+            selectedItems.sort((a, b) => {
+                const codeA = a.match(/^[\d.]+[a-z]/)?.[0] || '';
+                const codeB = b.match(/^[\d.]+[a-z]/)?.[0] || '';
+                return codeA.localeCompare(codeB, undefined, { numeric: true });
+            });
+
+            let output = "AACN Essentials:\n\n";
+            
+            selectedItems.forEach(sub => {
+                // Extract code (e.g., "1.1a") and text
+                const match = sub.match(/^([\d.]+[a-z])\s+(.+)$/i);
+                if (match) {
+                    const code = match[1];
+                    const text = match[2];
+                    output += code + ' - ' + text + '\n';
+                } else {
+                    output += sub + '\n';
+                }
+            });
+
+            return output;
+        }
+
+        function updateOutput() {
+            document.getElementById('output-text').textContent = generateOutput();
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(generateOutput());
+            alert('Copied to clipboard!');
+        }
+
+        function downloadText() {
+            const blob = new Blob([generateOutput()], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'aacn-essentials-advanced-level.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderDomains() {
+            const container = document.getElementById('domains');
+            let domainIdx = 0;
+
+            Object.keys(essentialsData).forEach(function(domain) {
+                const competencies = essentialsData[domain];
+                const domainId = domainIdx++;
+                const domainCard = document.createElement('div');
+                domainCard.className = 'domain-card';
+                
+                const domainHeader = document.createElement('div');
+                domainHeader.className = 'domain-header';
+                domainHeader.id = 'domain-btn-' + domainId;
+                domainHeader.onclick = function() { toggleDomain(domainId); };
+                
+                const domainHeaderContent = document.createElement('div');
+                domainHeaderContent.className = 'domain-header-content';
+                
+                const domainTitleSection = document.createElement('div');
+                domainTitleSection.style.flex = '1';
+                
+                const domainTitle = document.createElement('div');
+                domainTitle.className = 'domain-title';
+                domainTitle.textContent = domain;
+                
+                const domainDesc = document.createElement('div');
+                domainDesc.className = 'domain-description';
+                domainDesc.textContent = domainDescriptions[domain] || '';
+                
+                const chevron = document.createElement('span');
+                chevron.className = 'chevron';
+                chevron.textContent = '▶';
+                
+                domainTitleSection.appendChild(domainTitle);
+                domainTitleSection.appendChild(domainDesc);
+                domainHeaderContent.appendChild(domainTitleSection);
+                domainHeaderContent.appendChild(chevron);
+                domainHeader.appendChild(domainHeaderContent);
+                
+                const domainContent = document.createElement('div');
+                domainContent.id = 'domain-' + domainId;
+                domainContent.className = 'domain-content hidden';
+                
+                domainCard.appendChild(domainHeader);
+                domainCard.appendChild(domainContent);
+                container.appendChild(domainCard);
+                
+                let compIdx = 0;
+                Object.keys(competencies).forEach(function(competency) {
+                    const subComps = competencies[competency];
+                    const compId = domainId + '-' + compIdx++;
+                    
+                    const compDiv = document.createElement('div');
+                    compDiv.className = 'competency';
+                    
+                    const compHeader = document.createElement('div');
+                    compHeader.className = 'competency-header';
+                    compHeader.id = 'comp-btn-' + compId;
+                    compHeader.onclick = function() { toggleCompetency(compId); };
+                    
+                    const compChevron = document.createElement('span');
+                    compChevron.className = 'chevron';
+                    compChevron.textContent = '▶';
+                    
+                    const compTitle = document.createElement('span');
+                    compTitle.className = 'competency-title';
+                    compTitle.textContent = competency;
+                    
+                    compHeader.appendChild(compChevron);
+                    compHeader.appendChild(compTitle);
+                    
+                    const subCompContainer = document.createElement('div');
+                    subCompContainer.id = 'comp-' + compId;
+                    subCompContainer.className = 'sub-competencies hidden';
+                    
+                    compDiv.appendChild(compHeader);
+                    compDiv.appendChild(subCompContainer);
+                    domainContent.appendChild(compDiv);
+                    
+                    subComps.forEach(function(sub) {
+                        const key = domain + '|||' + competency + '|||' + sub;
+                        
+                        const subDiv = document.createElement('label');
+                        subDiv.className = 'sub-comp-item';
+                        
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.onchange = function(e) {
+                            if (e.target.checked) {
+                                selected[key] = true;
+                            } else {
+                                delete selected[key];
+                            }
+                            updateCount();
+                            const outputBox = document.getElementById('output');
+                            if (!outputBox.classList.contains('hidden')) {
+                                updateOutput();
+                            }
+                        };
+                        
+                        const subText = document.createElement('span');
+                        subText.className = 'sub-comp-text';
+                        subText.textContent = sub;
+                        
+                        subDiv.appendChild(checkbox);
+                        subDiv.appendChild(subText);
+                        subCompContainer.appendChild(subDiv);
+                    });
+                });
+            });
+        }
+
+        // Initialize
+        renderDomains();
+        updateCount();
+    </script>
+</body>
+</html>
